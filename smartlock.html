@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トレーラーのスマートロック台（Hobby 495UL・540UL / SwitchBot ロック Ultra 用） | mono labo</title>
+<meta name="description" content="Hobby 495UL・540UL のドアに、SwitchBot ロック Ultra を取り付けるための台。取っ手にもともと付いているねじで留めます。3Dプリントによる受注生産、BOOTHで販売。">
+<meta property="og:title" content="トレーラーのスマートロック台（Hobby 495UL・540UL 用）">
+<meta property="og:description" content="SwitchBot ロック Ultra を、トレーラーのドアに。取っ手にもともと付いているねじで留める台です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mono labo">
+<meta property="og:image" content="https://easyautomate2024-cell.github.io/mono-labo/photo_sl_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CT3HK859TJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // 内部トラフィック: 本番ドメイン以外(ローカル開発サーバー等) と、?internal=1 を一度開いた端末は除外する(?internal=0 で解除)
+  (function () {
+    var internal = location.hostname !== 'easyautomate2024-cell.github.io';
+    try {
+      var q = new URLSearchParams(location.search).get('internal');
+      if (q === '1') localStorage.setItem('ml_internal', '1');
+      else if (q === '0') localStorage.removeItem('ml_internal');
+      if (localStorage.getItem('ml_internal') === '1') internal = true;
+    } catch (e) {}
+    if (internal) gtag('set', { traffic_type: 'internal' });
+    gtag('config', 'G-CT3HK859TJ', internal ? { traffic_type: 'internal' } : {});
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f5f5f7;--bg-white:#ffffff;
+  --text:#1d1d1f;--muted:#6e6e73;
+  --accent:#0071e3;--green:#34c759;--amber:#b96800;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg-white);color:var(--text);line-height:1.6;overflow-x:hidden}
+.nw{white-space:nowrap}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 48px}
+.nav-inner{max-width:1100px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.nav-logo img{width:24px;height:auto}
+.nav-logo .sep{margin:0 6px;opacity:.4}
+.nav-logo strong{color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff!important;font-size:13px;font-weight:600;padding:8px 18px;border-radius:980px;transition:filter .2s}
+.nav-cta:hover{filter:brightness(1.1)}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#fff 0%,#f0f4ff 100%);border-bottom:1px solid var(--border);padding:80px 24px 64px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(52,199,89,0.1);border:1px solid rgba(52,199,89,0.35);color:#1f8a3b;font-size:12px;font-weight:600;padding:5px 14px;border-radius:980px;margin-bottom:24px;letter-spacing:.4px}
+.hero h1{font-size:clamp(28px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:var(--muted);max-width:640px;margin:0 auto 36px;line-height:1.7}
+.hero-price{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:-14px auto 22px;color:var(--text)}
+.hero-price b{font-size:32px;font-weight:700;letter-spacing:.01em}
+.hero-price small{font-size:14px;font-weight:600;margin-left:-6px}
+.hero-price span{font-size:13px;color:var(--muted)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.btn-p{background:var(--accent);color:#fff;font-size:15px;font-weight:600;padding:14px 32px;border-radius:980px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:filter .2s}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-s{background:transparent;border:1px solid var(--border2);color:var(--text);font-size:15px;font-weight:500;padding:14px 32px;border-radius:980px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn-s:hover{background:var(--bg)}
+.hero-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:4px 12px;border-radius:980px}
+
+/* HERO PHOTO */
+.hero-photo{display:flex;justify-content:center;padding:0 24px 72px;background:linear-gradient(180deg,#f0f4ff 0%,#fff 40%)}
+.hero-photo figure{max-width:460px;width:100%;margin:0}
+.hero-photo img{width:100%;border-radius:18px;display:block;box-shadow:0 24px 64px rgba(11,18,32,0.18);border:1px solid var(--border)}
+.hero-photo figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+
+/* SECTIONS */
+section{padding:88px 24px}
+.inner{max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:clamp(22px,3vw,38px);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.sec-sub{font-size:16px;color:var(--muted);margin-bottom:48px;line-height:1.6}
+
+/* FEATURES */
+.feat-sec{background:var(--bg-white)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.fcard{background:var(--bg);border-radius:16px;padding:28px}
+.fcard-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.ic-b{background:rgba(0,113,227,0.1)}
+.ic-g{background:rgba(52,199,89,0.1)}
+.ic-o{background:rgba(255,159,10,0.1)}
+.ic-p{background:rgba(175,82,222,0.1)}
+.fcard-title{font-size:17px;font-weight:700;margin-bottom:6px}
+.fcard-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.fcard-desc a{color:var(--accent)}
+
+/* SPEC TABLE */
+.spec{max-width:680px;margin:56px auto 0;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.spec-row{display:flex;border-bottom:1px solid var(--border);font-size:14px}
+.spec-row:last-child{border-bottom:none}
+.spec-row .k{width:34%;background:var(--bg);padding:13px 18px;font-weight:600;flex-shrink:0}
+.spec-row .v{padding:13px 18px;color:#3c3c40;line-height:1.6}
+
+/* MOVIE */
+.movie-sec{background:var(--bg)}
+.movie{max-width:420px;margin:0 auto}
+.movie video{width:100%;aspect-ratio:4/5;border-radius:18px;display:block;background:#111;box-shadow:0 12px 40px rgba(0,0,0,0.12)}
+.movie figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* GALLERY */
+.gal-sec{background:var(--bg-white)}
+.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:880px;margin:0 auto}
+.gal-item.wide{grid-column:1/-1}
+.gal-item img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block;box-shadow:0 12px 40px rgba(0,0,0,0.10);border:1px solid var(--border)}
+.gal-item.wide img{aspect-ratio:4/3}
+.gal-cap{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+@media(max-width:640px){.gal-grid{grid-template-columns:1fr}}
+
+/* HOW TO */
+.how-sec{background:var(--bg)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.stepc{background:var(--bg-white);border:1px solid var(--border);border-radius:18px;padding:28px}
+.stepc .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;margin-bottom:12px}
+.stepc .t{font-size:16px;font-weight:700;margin-bottom:8px}
+.stepc .d{font-size:13px;color:var(--muted);line-height:1.7}
+.how-more{text-align:center;margin-top:36px}
+
+/* CAUTION */
+.caution-sec{background:var(--bg-white)}
+.caution-list{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.caution{display:flex;align-items:flex-start;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px 20px;font-size:14px;color:#3c3c40;line-height:1.7}
+.caution i{color:var(--amber);font-size:18px;flex-shrink:0;margin-top:2px}
+
+/* FAQ */
+.faq-sec{background:var(--bg)}
+.faqs{display:flex;flex-direction:column;max-width:760px}
+.faq{border-bottom:1px solid var(--border);padding:24px 0}
+.faq:last-child{border-bottom:none}
+.faq-q{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.faq-q::before{content:"Q";color:var(--accent);font-size:14px;font-weight:800;background:rgba(0,113,227,0.1);padding:2px 8px;border-radius:6px;flex-shrink:0;margin-top:1px}
+.faq-a{font-size:14px;color:var(--muted);line-height:1.75;padding-left:36px}
+.faq-a a{color:var(--accent)}
+
+/* CTA */
+.cta-sec{background:linear-gradient(135deg,#0b1220 0%,#1c2a44 100%);padding:80px 24px;text-align:center}
+.cta-sec h2{font-size:clamp(24px,3.5vw,42px);font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:12px}
+.cta-sec p{font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:36px;line-height:1.7}
+.btn-white{background:#fff;color:#0b1220;font-size:15px;font-weight:700;padding:16px 36px;border-radius:980px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:filter .2s}
+.btn-white:hover{filter:brightness(.94)}
+.cta-note{font-size:13px;color:rgba(255,255,255,0.5);margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.cta-note a{color:rgba(255,255,255,0.7)}
+
+/* FOOTER */
+footer{background:#1d1d1f;padding:36px 48px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.fbrand img{width:22px;height:auto}
+.fbrand span{font-size:13px;font-weight:600;color:rgba(255,255,255,0.4);letter-spacing:2px}
+.fcopy{font-size:12px;color:rgba(255,255,255,0.3)}
+.flinks{display:flex;gap:20px}
+.flinks a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none}
+.flinks a:hover{color:rgba(255,255,255,0.75)}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.d1{transition-delay:.08s}
+.rv.d2{transition-delay:.16s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+}
+
+@media(max-width:600px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .spec-row .k{width:38%;padding:12px 14px}
+  .spec-row .v{padding:12px 14px}
+  footer{padding:32px 24px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="./index.html" class="nav-logo">
+      <img src="./logo.png" alt="mono labo">
+      <span>mono labo</span>
+      <span class="sep">/</span>
+      <strong>スマートロック台</strong>
+    </a>
+    <div class="nav-links">
+      <a href="#features">特徴</a>
+      <a href="#howto">取り付け</a>
+      <a href="./smartlock-help.html">ヘルプ</a>
+      <a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener" class="nav-cta sl-buy">BOOTHで見る</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-shopping-cart"></i> BOOTHで受注販売</div>
+  <h1>トレーラーのドアに、<br><span>スマートロック</span>を。</h1>
+  <p class="hero-sub">Hobby 495UL・540UL のドアに、SwitchBot ロック Ultra を取り付けるための台です。取っ手にもともと付いているねじで留めます。3D プリンターで、1つずつお作りします。</p>
+  <p class="hero-price"><b>5,000</b><small>円（送料別）</small><span>台と部品のセット・受注生産（ロック本体は別売り）</span></p>
+  <div class="hero-actions">
+    <a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener" class="btn-p sl-buy"><i class="ti ti-shopping-cart"></i>BOOTHで購入する</a>
+    <a href="https://easyautomate2024-cell.github.io/smartlock-manual/" target="_blank" rel="noopener" class="btn-s"><i class="ti ti-book"></i>取り付け説明書を見る</a>
+  </div>
+  <div class="hero-tags">
+    <span class="tag">#Hobby495UL</span>
+    <span class="tag">#Hobby540UL</span>
+    <span class="tag">#SwitchBot</span>
+    <span class="tag">#スマートロック</span>
+    <span class="tag">#3Dプリント</span>
+  </div>
+</div>
+
+<!-- HERO PHOTO -->
+<div class="hero-photo">
+  <figure>
+    <img src="./photo_sl_hero.jpg" alt="Hobby 495UL のドアの取っ手に、台を使って SwitchBot ロック Ultra を付けたところ">
+    <figcaption>495UL のドアに付けたところ（ロック本体は別売り）</figcaption>
+  </figure>
+</div>
+
+<!-- FEATURES -->
+<section class="feat-sec" id="features">
+  <div class="inner">
+    <div class="sec-eyebrow rv">特徴</div>
+    <h2 class="sec-title rv">ホビーのドアに合わせて設計しました</h2>
+    <p class="sec-sub rv">3D CAD/CAM エンジニアが、トレーラーのドアの取っ手に合わせて設計し、試作を重ねて仕上げた台です。</p>
+    <div class="feat-grid">
+      <div class="fcard rv">
+        <div class="fcard-icon ic-b">🔩</div>
+        <div class="fcard-title">取っ手のねじで留める</div>
+        <div class="fcard-desc">取っ手の丸い座に付いているホビー純正のねじ3本を、いったん外して、台を当ててから同じねじで留めます。</div>
+      </div>
+      <div class="fcard rv d1">
+        <div class="fcard-icon ic-g">🔄</div>
+        <div class="fcard-title">540UL にも同じ台で</div>
+        <div class="fcard-desc">540UL は、ドアの開きが 495UL と左右逆です。台は同じもので、回転させて付けます。</div>
+      </div>
+      <div class="fcard rv d2">
+        <div class="fcard-icon ic-o">⚙️</div>
+        <div class="fcard-title">回す軸は金属</div>
+        <div class="fcard-desc">取っ手の真ん中の四角い穴に差す軸は、金属です。樹脂の軸は、くり返しかかる力に耐えられなかったため、市販の金属部品を樹脂で包む形にしました。</div>
+      </div>
+      <div class="fcard rv">
+        <div class="fcard-icon ic-p">🧱</div>
+        <div class="fcard-title">割れにくい厚みに</div>
+        <div class="fcard-desc">最初の試作は、ロックが動くときの力に負けて割れました。肉厚を見直して、今の形になっています。</div>
+      </div>
+      <div class="fcard rv d1">
+        <div class="fcard-icon ic-b">📖</div>
+        <div class="fcard-title">写真つきの説明書</div>
+        <div class="fcard-desc">取り付けから、SwitchBot アプリでの校正まで、<a href="https://easyautomate2024-cell.github.io/smartlock-manual/" target="_blank" rel="noopener">写真つきの取り付け説明書</a>があります。</div>
+      </div>
+    </div>
+
+    <!-- SPEC -->
+    <div class="spec rv">
+      <div class="spec-row"><div class="k">対応するトレーラー</div><div class="v">Hobby 495UL ／ 540UL（どちらも同じ台です。540UL は、台を回転させて付けます）</div></div>
+      <div class="spec-row"><div class="k">対応するロック</div><div class="v">SwitchBot ロック Ultra（別売り。お手持ちのものをお使いください）</div></div>
+      <div class="spec-row"><div class="k">セット内容</div><div class="v">台（リングとアーチ）・台のカバー・固定パーツ・サムターンの部品・ねじ（M2×6 を3本、M2×10 を3本、皿タッピングねじ 2.3×6 を2本）</div></div>
+      <div class="spec-row"><div class="k">ほかに使うもの</div><div class="v">取っ手に付いているホビー純正のねじ3本・細いプラスドライバー</div></div>
+      <div class="spec-row"><div class="k">色</div><div class="v">ブラック</div></div>
+      <div class="spec-row"><div class="k">素材</div><div class="v">ABS（回す軸は金属）</div></div>
+      <div class="spec-row"><div class="k">製作</div><div class="v">3D プリンターによる個人製作・受注生産</div></div>
+      <div class="spec-row"><div class="k">発送まで</div><div class="v">お支払いの確認から10日以内</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOVIE -->
+<section class="movie-sec" id="movie">
+  <div class="inner">
+    <div class="sec-eyebrow rv">動いているところ</div>
+    <h2 class="sec-title rv">つまみを押して、鍵をかけたり開けたり</h2>
+    <p class="sec-sub rv">本体のつまみを押すと、取っ手が回り、ドアの端のデッドボルトが出たり引っ込んだりします。</p>
+    <figure class="movie rv">
+      <video src="./video_sl_lock.mp4" poster="./video_sl_lock_poster.jpg" autoplay muted loop playsinline aria-label="495UL のドアで、SwitchBot ロック Ultra のつまみを押して、鍵をかけたり開けたりしている様子"></video>
+      <figcaption>495UL のドアで（音は出ません）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal-sec" id="gallery">
+  <div class="inner">
+    <div class="sec-eyebrow rv">Gallery</div>
+    <h2 class="sec-title rv">取り付けた様子と部品</h2>
+    <p class="sec-sub rv">495UL と、540UL（ドアの開きが左右逆）に付けたところです。</p>
+    <div class="gal-grid">
+      <div class="gal-item rv">
+        <img src="./photo_sl_base.jpg" alt="495UL のドアの取っ手に、黒い台を付けて、カバーをかぶせたところ" loading="lazy">
+        <div class="gal-cap">台を取っ手に付けたところ（495UL）</div>
+      </div>
+      <div class="gal-item rv d1">
+        <img src="./photo_sl_540ul.jpg" alt="540UL のドアに、同じ台を回転させて SwitchBot ロック Ultra を付けたところ。取っ手は左、ロックは右" loading="lazy">
+        <div class="gal-cap">540UL に付けていただいた例（同じ台を回転させて付けています）</div>
+      </div>
+      <div class="gal-item wide rv">
+        <img src="./photo_sl_parts.jpg" alt="お届けする部品を並べたところ。台、台のカバー、固定パーツ、サムターンの部品、ねじ" loading="lazy">
+        <div class="gal-cap">お届けする部品（ロック本体は別売り）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO -->
+<section class="how-sec" id="howto">
+  <div class="inner">
+    <div class="sec-eyebrow rv">取り付け</div>
+    <h2 class="sec-title rv">取り付けの流れ</h2>
+    <p class="sec-sub rv">くわしい手順は、写真つきの取り付け説明書にまとめています。</p>
+    <div class="steps3">
+      <div class="stepc rv">
+        <div><span class="n">1</span></div>
+        <div class="t">本体の準備</div>
+        <div class="d">ロック本体の前カバーと電池を外し、本体の裏に固定パーツをねじで留めます。</div>
+      </div>
+      <div class="stepc rv d1">
+        <div><span class="n">2</span></div>
+        <div class="t">ドアに付ける</div>
+        <div class="d">取っ手のねじで台を留め、カバーをかぶせます。サムターンの部品を差し込み、本体を台にねじで留めます。</div>
+      </div>
+      <div class="stepc rv d2">
+        <div><span class="n">3</span></div>
+        <div class="t">アプリで校正</div>
+        <div class="d">SwitchBot アプリで、施錠と解錠の位置を記録します。</div>
+      </div>
+    </div>
+    <div class="how-more rv">
+      <a href="https://easyautomate2024-cell.github.io/smartlock-manual/" target="_blank" rel="noopener" class="btn-s"><i class="ti ti-book"></i>取り付け説明書を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- CAUTION -->
+<section class="caution-sec" id="caution">
+  <div class="inner">
+    <div class="sec-eyebrow rv">ご購入前に</div>
+    <h2 class="sec-title rv">ご注意いただきたいこと</h2>
+    <p class="sec-sub rv">個人製作の3Dプリント品です。以下をご了承のうえお求めください。</p>
+    <div class="caution-list">
+      <div class="caution rv"><i class="ti ti-alert-triangle"></i><span>手作りの品で、SwitchBot の純正品ではありません。SwitchBot ロック Ultra は別売りです。</span></div>
+      <div class="caution rv d1"><i class="ti ti-alert-triangle"></i><span><b>念のため、外に出るときは鍵を持って出てください。</b>最後まで解錠しきれないことは、ほぼ無くなりましたが、まったく無いとは言えません。</span></div>
+      <div class="caution rv d2"><i class="ti ti-alert-triangle"></i><span>動きがおかしいときは、まず SwitchBot アプリで校正し直してください（取り付け説明書の手順10〜12）。</span></div>
+      <div class="caution rv"><i class="ti ti-alert-triangle"></i><span>対応は 495UL と 540UL です。ほかの型のドアに付くかは、確かめていません。</span></div>
+      <div class="caution rv d1"><i class="ti ti-alert-triangle"></i><span>3D プリントなので、表面に積層の跡があります。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="inner">
+    <div class="sec-eyebrow rv">FAQ</div>
+    <h2 class="sec-title rv">よくある質問</h2>
+    <p class="sec-sub" style="margin-bottom:32px"></p>
+    <div class="faqs">
+      <div class="faq rv">
+        <div class="faq-q">ロック本体は付いていますか？</div>
+        <div class="faq-a">付いていません。SwitchBot ロック Ultra は別売りです。お手持ちのものをお使いください。</div>
+      </div>
+      <div class="faq rv">
+        <div class="faq-q">ほかの型のトレーラーにも付きますか？</div>
+        <div class="faq-a">対応は Hobby 495UL と 540UL です。ほかの型のドアに付くかは、確かめていません。</div>
+      </div>
+      <div class="faq rv">
+        <div class="faq-q">どこで買えますか？</div>
+        <div class="faq-a"><a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener">BOOTH（mono labo）</a>で販売しています。ご注文をいただいてから1つずつ作る、受注生産です。</div>
+      </div>
+      <div class="faq rv">
+        <div class="faq-q">価格はいくらですか？</div>
+        <div class="faq-a">5,000円（送料別）です。台と部品のセットで、SwitchBot ロック Ultra は付いていません。</div>
+      </div>
+      <div class="faq rv">
+        <div class="faq-q">取り付けてから、困ったときは？</div>
+        <div class="faq-a"><a href="./smartlock-help.html">ヘルプのページ</a>をご覧ください。校正のしかたや、540UL に付けるときのことをまとめています。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div style="max-width:600px;margin:0 auto">
+    <h2>1つずつ、受注生産です。</h2>
+    <p>ご注文をいただいてから、3D プリンターで1つずつ作り、BOOTH からお届けします。</p>
+    <a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener" class="btn-white sl-buy">
+      <i class="ti ti-shopping-cart"></i>BOOTHで購入する
+    </a>
+    <div class="cta-note">
+      <a href="https://ig.me/m/trailerjourney.style" target="_blank" rel="noopener">ご質問は Instagram の DM へ →</a>
+      <a href="https://note.com/mono_laborarory/n/n0b53c0bc552a" target="_blank" rel="noopener">開発の記録を note で読む →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="./index.html" class="fbrand">
+      <img src="./logo.png" alt="mono labo">
+      <span>mono labo</span>
+    </a>
+    <div class="fcopy">© 2026 mono labo. All rights reserved.</div>
+    <div class="flinks">
+      <a href="./index.html">ホーム</a>
+      <a href="./smartlock-help.html">ヘルプ</a>
+      <a href="https://note.com/mono_laborarory" target="_blank" rel="noopener">note</a>
+      <a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener">BOOTH</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- クリック計測 ----
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]');
+  if(!a)return;
+  if(a.classList.contains('sl-buy')&&typeof gtag==='function'){
+    gtag('event','tool_open',{tool_name:'smartlock-booth'});
+  }
+});
+
+// ---- スクロールで現れる要素 ----
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+</body>
+</html>

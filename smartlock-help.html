@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマートロック台 ヘルプ — 困ったとき | mono labo</title>
+<meta name="description" content="トレーラーのスマートロック台（Hobby 495UL・540UL / SwitchBot ロック Ultra 用）のヘルプ。動きがおかしいときの校正のしかた、540UL に付けるとき、ねじの早見表。">
+<meta property="og:title" content="スマートロック台 ヘルプ">
+<meta property="og:description" content="動きがおかしいときの校正のしかたや、540UL に付けるときのこと。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mono labo">
+<meta property="og:image" content="https://easyautomate2024-cell.github.io/mono-labo/photo_sl_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CT3HK859TJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // 内部トラフィック: 本番ドメイン以外(ローカル開発サーバー等) と、?internal=1 を一度開いた端末は除外する(?internal=0 で解除)
+  (function () {
+    var internal = location.hostname !== 'easyautomate2024-cell.github.io';
+    try {
+      var q = new URLSearchParams(location.search).get('internal');
+      if (q === '1') localStorage.setItem('ml_internal', '1');
+      else if (q === '0') localStorage.removeItem('ml_internal');
+      if (localStorage.getItem('ml_internal') === '1') internal = true;
+    } catch (e) {}
+    if (internal) gtag('set', { traffic_type: 'internal' });
+    gtag('config', 'G-CT3HK859TJ', internal ? { traffic_type: 'internal' } : {});
+  })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f5f5f7;--bg-white:#ffffff;
+  --text:#1d1d1f;--muted:#6e6e73;
+  --accent:#0071e3;--amber:#b96800;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg-white);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 48px}
+.nav-inner{max-width:1100px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.nav-logo img{width:24px;height:auto}
+.nav-logo .sep{margin:0 6px;opacity:.4}
+.nav-logo strong{color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+
+/* HEAD */
+.head{background:linear-gradient(180deg,#fff 0%,#f0f4ff 100%);border-bottom:1px solid var(--border);padding:64px 24px 48px;text-align:center}
+.head h1{font-size:clamp(26px,4.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+.head p{font-size:clamp(15px,1.8vw,18px);color:var(--muted);max-width:600px;margin:0 auto 28px;line-height:1.7}
+.head-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#fff;font-size:15px;font-weight:600;padding:13px 28px;border-radius:980px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:filter .2s}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-s{background:transparent;border:1px solid var(--border2);color:var(--text);font-size:15px;font-weight:500;padding:13px 28px;border-radius:980px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn-s:hover{background:var(--bg)}
+
+/* SECTIONS */
+section{padding:64px 24px}
+.inner{max-width:760px;margin:0 auto}
+.sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
+
+/* Q&A */
+.qa-sec{background:var(--bg-white)}
+.faq{border-bottom:1px solid var(--border);padding:22px 0}
+.faq:first-of-type{padding-top:0}
+.faq:last-child{border-bottom:none}
+.faq-q{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.faq-q::before{content:"Q";color:var(--accent);font-size:14px;font-weight:800;background:rgba(0,113,227,0.1);padding:2px 8px;border-radius:6px;flex-shrink:0;margin-top:1px}
+.faq-a{font-size:14.5px;color:#3c3c40;line-height:1.8;padding-left:36px}
+.faq-a a{color:var(--accent)}
+.faq-a .path{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:2px 8px;margin:2px 0;font-size:13.5px}
+
+/* SCREW TABLE */
+.screw-sec{background:var(--bg)}
+.screws{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-white)}
+.screw-row{display:grid;grid-template-columns:5.5em 1fr 1.2fr;border-bottom:1px solid var(--border);font-size:14px}
+.screw-row:last-child{border-bottom:none}
+.screw-row>div{padding:12px 14px;line-height:1.55}
+.screw-row.h{background:var(--bg);font-weight:700;font-size:13px;color:var(--muted)}
+.screw-row .st{font-weight:700}
+.screw-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* CONTACT */
+.contact-sec{background:var(--bg-white)}
+.contact{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center}
+.contact p{font-size:15px;color:#3c3c40;line-height:1.75;margin-bottom:20px}
+
+/* FOOTER */
+footer{background:#1d1d1f;padding:36px 48px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.fbrand img{width:22px;height:auto}
+.fbrand span{font-size:13px;font-weight:600;color:rgba(255,255,255,0.4);letter-spacing:2px}
+.fcopy{font-size:12px;color:rgba(255,255,255,0.3)}
+.flinks{display:flex;gap:20px}
+.flinks a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none}
+.flinks a:hover{color:rgba(255,255,255,0.75)}
+
+@media(max-width:600px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .faq-a{padding-left:0}
+  .screw-row{grid-template-columns:4.6em 1fr}
+  .screw-row .wh{grid-column:2}
+  .screw-row>div{padding:10px 12px}
+  .screw-row .wh{padding-top:0}
+  .screw-row.h .wh{display:none}
+  footer{padding:32px 24px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="./smartlock.html" class="nav-logo">
+      <img src="./logo.png" alt="mono labo">
+      <span>mono labo</span>
+      <span class="sep">/</span>
+      <strong>スマートロック台 ヘルプ</strong>
+    </a>
+    <div class="nav-links">
+      <a href="#trouble">困ったとき</a>
+      <a href="#screws">ねじの早見表</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="./smartlock.html">製品ページ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="head">
+  <h1>スマートロック台 ヘルプ</h1>
+  <p>取り付けのときや、動きがおかしいときに、まずお読みください。</p>
+  <div class="head-actions">
+    <a href="https://easyautomate2024-cell.github.io/smartlock-manual/" target="_blank" rel="noopener" class="btn-p"><i class="ti ti-book"></i>取り付け説明書を開く</a>
+    <a href="./smartlock.html" class="btn-s"><i class="ti ti-arrow-left"></i>製品ページへ</a>
+  </div>
+</div>
+
+<!-- TROUBLE -->
+<section class="qa-sec" id="trouble">
+  <div class="inner">
+    <div class="sec-eyebrow">困ったとき</div>
+    <h2 class="sec-title">よくある困りごと</h2>
+
+    <div class="faq">
+      <div class="faq-q">最後まで解錠しきれない。動きがおかしい。</div>
+      <div class="faq-a">まず、SwitchBot アプリで校正し直してください。<br>
+        <span class="path">ロックの画面の右上の歯車 →「解錠・施錠位置を記録」→「手動記録」</span><br>
+        の順に進みます。くわしくは、<a href="https://easyautomate2024-cell.github.io/smartlock-manual/#s-app" target="_blank" rel="noopener">取り付け説明書の手順10〜12</a>をご覧ください。</div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">校正をうまくするコツは？</div>
+      <div class="faq-a">施錠の位置は、本体のつまみを施錠の向きに少し回し、軽く力をかけたまま「次へ」を押します。<br>
+        解錠の位置は、取っ手を持って、解錠の向きに少しずらし、軽く力をかけたまま「施錠テスト」を押します。</div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">「解錠・施錠位置を記録」が見つからない。</div>
+      <div class="faq-a">ロックの画面の右上の歯車を押すと出てきます。説明書の画面は、2026年12月の SwitchBot アプリのものです。</div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">540UL に付けるときは？</div>
+      <div class="faq-a">台は 495UL と同じものです。540UL はドアの開きが左右逆なので、台を回転させて付けます。説明書の写真は、495UL のドアで撮ったものです。</div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">鍵は持って出たほうがいいですか？</div>
+      <div class="faq-a">はい。最後まで解錠しきれないことは、ほぼ無くなりましたが、念のため、外に出るときは鍵を持って出てください。</div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-q">ロック本体や、アプリの使い方が分からない。</div>
+      <div class="faq-a">SwitchBot ロック Ultra 本体や、SwitchBot アプリの使い方は、SwitchBot の説明書やサポートをご覧ください。台のことは、下のお問い合わせへどうぞ。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREWS -->
+<section class="screw-sec" id="screws">
+  <div class="inner">
+    <div class="sec-eyebrow">ねじの早見表</div>
+    <h2 class="sec-title">どのねじを、どこに使うか</h2>
+    <div class="screws">
+      <div class="screw-row h"><div>手順</div><div>ねじ</div><div class="wh">使う所</div></div>
+      <div class="screw-row"><div class="st">手順3</div><div>M2×6 を3本</div><div class="wh">固定パーツを、本体の裏に留める</div></div>
+      <div class="screw-row"><div class="st">手順4</div><div>ホビー純正のねじ3本</div><div class="wh">台を、取っ手に留める（取っ手にもともと付いているもの）</div></div>
+      <div class="screw-row"><div class="st">手順5</div><div>皿タッピングねじ 2.3×6 を2本</div><div class="wh">台のカバーを留める</div></div>
+      <div class="screw-row"><div class="st">手順8</div><div>M2×10 を3本</div><div class="wh">本体を、台に留める（左・上・右の3か所）</div></div>
+    </div>
+    <p class="screw-note">手順の番号は、取り付け説明書の番号です。</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="inner">
+    <div class="sec-eyebrow">お問い合わせ</div>
+    <h2 class="sec-title">それでも困ったときは</h2>
+    <div class="contact">
+      <p>台のことで分からないことがあれば、Instagram の DM でお知らせください。<br>写真を添えていただけると、早く分かります。</p>
+      <a href="https://ig.me/m/trailerjourney.style" target="_blank" rel="noopener" class="btn-p"><i class="ti ti-brand-instagram"></i>Instagram の DM を開く</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="./index.html" class="fbrand">
+      <img src="./logo.png" alt="mono labo">
+      <span>mono labo</span>
+    </a>
+    <div class="fcopy">© 2026 mono labo. All rights reserved.</div>
+    <div class="flinks">
+      <a href="./index.html">ホーム</a>
+      <a href="./smartlock.html">スマートロック台</a>
+      <a href="https://note.com/mono_laborarory" target="_blank" rel="noopener">note</a>
+      <a href="https://mono-labo.booth.pm/items/9470873" target="_blank" rel="noopener">BOOTH</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
